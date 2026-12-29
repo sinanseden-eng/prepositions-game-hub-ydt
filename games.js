@@ -3846,10 +3846,10 @@ function spinWheel() {
   wheelSpinning = true;
   document.getElementById('spin-btn').disabled = true;
   document.getElementById('wheel-status').textContent = 'Spinning...';
-  const start=performance.now(), from=wheelAngle, travel=(5+Math.random())*Math.PI*2;
+  const start=performance.now(), from=wheelAngle, travel=(3+Math.random())*Math.PI*2;
   let lastIdx=-1;
   function step(now) {
-    const progress=reduced?1:Math.min(1,Math.max(0,(now-start)/3600));
+    const progress=reduced?1:Math.min(1,Math.max(0,(now-start)/6500));
     wheelAngle=from+travel*(1-(1-progress)**3);drawWheel();
     const n = WHEEL_WEDGES.length, arc = (Math.PI * 2) / n;
     const pAng = (Math.PI * 1.5 - (wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);

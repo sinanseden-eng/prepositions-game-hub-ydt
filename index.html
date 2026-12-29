@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YDT Prepositions Game Hub</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/hub.webp" as="image">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="winter.css">
+<link rel="stylesheet" href="topic.css">
+</head>
+<body data-view="hub">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.34 17L20.66 7M3.5 10.5l4-1.1-1-4M17.5 18.6l-1-4 4-1.1M3.5 13.5l4 1.1-1 4M17.5 5.4l-1 4 4 1.1"/></symbol>
+<symbol id="i-photo" viewBox="0 0 24 24"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 4-5 5 6M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 5q6 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><path d="M20 14a8 8 0 1 1-16 0 8 8 0 1 1 16 0M10 2h4m-2 4V2m0 12 3-4m3-2 2-2"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M3 15v6h6"/></symbol>
+<symbol id="i-party" viewBox="0 0 24 24"><path d="M12 2v5m-7-2 3 3m-6 4h5m-2 7 3-3m4 6v-5m7 2-3-3m6-4h-5m2-7-3 3M12 11v2m-1-1h2"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><path d="M14 21v-2q0-4-6-4t-6 4v2M12 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 4 0 8m1 3q5 1 5 5v1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4L20 12 7 20Z"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+</svg>
+<div id="backdrop-layer" aria-hidden="true">
+  <img id="bg-slot-a" src="assets/hub.webp" alt="" class="bg-slot active">
+  <img id="bg-slot-b" alt="" class="bg-slot">
+</div>
+<div id="backdrop-dimmer"></div>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+<canvas id="celebration" aria-hidden="true"></canvas>
+<div class="app-shell" id="app-shell">
+  <header class="topbar">
+    <nav>
+      <button class="brand" onclick="showScreen('hub')" title="Game hub"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Prepositions Arcade</span></button>
+      <div class="controls">
+        <label class="timer" title="Question timer"><svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg>
+          <select id="timer-select" onchange="setTimerSetting(this.value)" aria-label="Question timer">
+            <option value="0">Off</option><option value="15">15s</option>
+            <option value="25" selected>25s</option><option value="40">40s</option>
+          </select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+        </label>
+        <button onclick="openBackdropsModal()" aria-label="Backdrops and dimmer" title="Backdrops and dimmer"><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><span>Backdrops</span></button>
+        <button id="snow-toggle" onclick="cycleSnow()" aria-label="Snow intensity" title="Snow intensity"><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Gentle</span></button>
+        <button id="sound-toggle" onclick="toggleSound()" aria-label="Sound" aria-pressed="true" title="Sound on"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+        <button onclick="triggerFireworks(5,true)" title="Fireworks" aria-label="Fireworks"><svg class="icon" aria-hidden="true"><use href="#i-party"/></svg></button>
+        <button id="full" onclick="toggleFullScreen()" title="Full screen" aria-label="Full screen"><svg class="icon" aria-hidden="true"><use href="#i-full"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <button id="peek-toggle" class="ctrl-btn" onclick="togglePeek()">Return to game</button>
+  <main class="main-content">
+    <div class="intro">
+      <div class="eyebrow"><i></i> YDT English <b>✦</b> B1+ / B2 Grammar</div>
+      <h1>Prepositions <em>Arcade</em></h1>
+    </div>
+    <div class="teams">
+      <button class="return" onclick="showScreen('hub')"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg> Game hub</button>
+      <div id="scoreboard-strip" class="scoreboard-strip"></div>
+      <button class="manage" onclick="manageTeams()" title="Manage teams and scores"><svg class="icon" aria-hidden="true"><use href="#i-team"/></svg> <span>Teams</span></button>
+    </div>
+    <section id="screen-hub" class="screen active">
+      <div class="pick"><h2>Choose a game</h2><i></i>
+        <button onclick="surprise()"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg> Surprise me</button>
+      </div>
+      <div class="collection">
+        <button class="game" data-game="billionaire" onclick="showScreen('billionaire')">
+          <img src="assets/billionaire.webp" alt="">
+          <span class="caption"><strong>Billionaire</strong><small>Climb through 12 grammar questions</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="bingo" onclick="showScreen('bingo')">
+          <img src="assets/bingo.webp" alt="">
+          <span class="caption"><strong>New Year Tombala</strong><small>Complete the gap, stamp the preposition</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="monopoly" onclick="showScreen('monopoly')">
+          <img src="assets/monopoly.webp" alt="">
+          <span class="caption"><strong>Winter Metropolis</strong><small>Answer correctly to buy properties</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="jeopardy" onclick="showScreen('jeopardy')">
+          <img src="assets/jeopardy.webp" alt="">
+          <span class="caption"><strong>Snowfall Jeopardy</strong><small>5 grammar categories × 5 questions</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="wheel" onclick="showScreen('wheel')">
+          <img src="assets/wheel.webp" alt="">
+          <span class="caption"><strong>Blizzard Wheel Blitz</strong><small>Spin for preposition challenges</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="memory" onclick="showScreen('memory')">
+          <img src="assets/memory.webp" alt="">
+          <span class="caption"><strong>Frosty Memory</strong><small>Pair the phrase with its preposition</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+        <button class="game" data-game="forge" onclick="showScreen('forge')">
+          <img src="assets/forge.webp" alt="">
+          <span class="caption"><strong>Preposition Forge</strong><small>Complete both gaps with tiles</small></span>
+          <span class="launch"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </button>
+      </div>
+    </section>
+    <!-- ================= GAME 1 (FLAGSHIP): BILLIONAIRE 2027 WITH ILLUSTRATED PICTURE LADDER ================= -->
+    <section id="screen-billionaire" class="screen">
+      <div class="game-header">
+        <h2>Who Wants to Be a Billionaire?</h2>
+        <div class="game-header-actions">
+          <span class="timer-badge" id="bill-timer" style="display:none;">⏱️ 25s</span>
+          <button class="btn btn-ice" onclick="if(turnBusy()) return; advanceTeamTurn(); showToast('Active team: ' + teams[activeTeamIdx].name)">🔄 Switch Team</button>
+          <button class="btn btn-ice" onclick="initBillionaire()">🆕 New Climb</button>
+
+        </div>
+      </div>
+
+      <div class="bill-layout">
+        <div class="glass-panel bill-stage">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="lifeline-btn" id="bll-5050" onclick="billLifeline5050()">50:50</button>
+              <button class="lifeline-btn" id="bll-class" onclick="billLifelineClass()">📊 Class Poll</button>
+              <button class="lifeline-btn" id="bll-phone" onclick="billLifelinePhone()">📞 Phone a Friend</button>
+            </div>
+            <span class="stat-pill" id="bill-step-label">Rung 1 / 12 • $1,000</span>
+          </div>
+
+          <div class="q-box" id="bill-question">Loading...</div>
+
+          <div class="poll-chart" id="bill-poll">
+            <div style="font-weight:700; color:var(--gold-light); font-size:0.88rem;">📊 Simulated Class Poll</div>
+            <div class="poll-bars" id="bill-poll-bars"></div>
+          </div>
+
+          <div class="explain-box" id="bill-phone-box" style="background:rgba(56,189,248,0.16); border-color:rgba(56,189,248,0.5); color:#e0f2fe;"></div>
+
+          <div class="options-grid" id="bill-options"></div>
+
+          <div id="bill-lock-bar" style="display:none; justify-content:center; gap:10px; flex-wrap:wrap; padding:10px; background:rgba(251,191,36,0.14); border:1.5px solid var(--gold); border-radius:12px;">
+            <span style="font-weight:800; color:var(--gold-light); align-self:center;">Is that your Final Answer?</span>
+            <button class="btn btn-gold" onclick="lockBillionaireAnswer()">🔒 Lock In Final Answer</button>
+            <button class="btn btn-ice" onclick="cancelBillionaireSelect()">↩️ Change Choice</button>
+          </div>
+
+          <div class="explain-box" id="bill-explain"></div>
+
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-ice" id="bank" onclick="walkAwayBillionaire()">💼 Walk Away &amp; Bank</button>
+            <button class="btn btn-gold" id="bill-next-btn" style="display:none;" onclick="nextBillionaireStep()">Climb to Next Rung ↑</button>
+          </div>
+        </div>
+
+        <!-- Illustrated 12-Rung Golden-Ice Ladder + Animated SVG Winter Climber -->
+        <aside class="glass-panel ladder-wrap">
+          <div class="ladder-title">❄️ 2027 Golden-Ice Prize Ladder ❄️</div>
+          <div class="ladder-inner" id="bill-ladder">
+            <div class="ladder-rail-left"></div>
+            <div class="ladder-rail-right"></div>
+            <!-- Animated SVG Climber Mascot -->
+            <div id="climber-mascot" title="Winter Climber">
+              <svg viewBox="0 0 64 68" width="52" height="54" xmlns="http://www.w3.org/2000/svg">
+                <!-- Emergency Parachute (shown on miss) -->
+                <g id="climber-chute">
+                  <path d="M10 18 C10 2, 54 2, 54 18 Z" fill="#f43f5e" stroke="#fde68a" stroke-width="2"/>
+                  <path d="M22 18 C22 4, 42 4, 42 18 Z" fill="#38bdf8"/>
+                  <line x1="14" y1="18" x2="26" y2="34" stroke="#e0f2fe" stroke-width="1.5"/>
+                  <line x1="50" y1="18" x2="38" y2="34" stroke="#e0f2fe" stroke-width="1.5"/>
+                </g>
+                <!-- Summit Trophy (shown at Rung 12) -->
+                <g id="climber-trophy">
+                  <path d="M46 14 L58 14 L55 24 L49 24 Z" fill="#fbbf24" stroke="#fff" stroke-width="1.2"/>
+                  <rect x="50" y="24" width="4" height="5" fill="#d97706"/>
+                  <rect x="47" y="29" width="10" height="3" rx="1" fill="#fde68a"/>
+                </g>
+                <!-- Winter Beanie -->
+                <circle cx="32" cy="18" r="4" fill="#fde68a"/>
+                <path d="M21 28 C21 19, 43 19, 43 28 Z" fill="#f43f5e"/>
+                <rect x="20" y="26" width="24" height="4" rx="2" fill="#e0f2fe"/>
+                <!-- Face -->
+                <circle cx="32" cy="34" r="8" fill="#fed7aa"/>
+                <circle cx="29" cy="33" r="1.4" fill="#071326"/>
+                <circle cx="35" cy="33" r="1.4" fill="#071326"/>
+                <path d="M29 37 Q32 40 35 37" stroke="#071326" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <!-- Scarf -->
+                <rect x="23" y="40" width="18" height="4.5" rx="2" fill="#fbbf24"/>
+                <path d="M36 43 L43 49 L39 51 L34 45 Z" fill="#f59e0b"/>
+                <!-- Parka Body -->
+                <rect x="22" y="44" width="20" height="14" rx="5" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4"/>
+                <!-- Waving Arms -->
+                <line x1="22" y1="47" x2="12" y2="39" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <line x1="42" y1="47" x2="51" y2="38" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <!-- Mittens -->
+                <circle cx="11" cy="38" r="3" fill="#f43f5e"/>
+                <circle cx="52" cy="37" r="3" fill="#f43f5e"/>
+                <!-- Boots -->
+                <rect x="23" y="57" width="7" height="6" rx="2.5" fill="#1e293b"/>
+                <rect x="34" y="57" width="7" height="6" rx="2.5" fill="#1e293b"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= GAME 2 (FLAGSHIP): NEW YEAR BINGO / TOMBALA 2027 ================= -->
+    <section id="screen-bingo" class="screen">
+      <div class="game-header">
+        <h2>New Year Tombala · Bingo</h2>
+        <div class="game-header-actions">
+          <button class="btn btn-ice" id="bingo-mode-btn" onclick="toggleBingoMode()">⚡ Mode: Turn-Based</button>
+          <button class="btn btn-ice" onclick="initBingo()">🔀 New Cards</button>
+
+        </div>
+      </div>
+
+      <div class="glass-panel bingo-caller">
+        <div class="tombala-ball" id="tombala-ball">❄️</div>
+        <div style="flex:1; min-width:240px;">
+          <div style="font-size:0.78rem; font-weight:800; color:var(--gold-light); text-transform:uppercase; letter-spacing:0.08em;" id="bingo-clue-tag">Press "Draw Next Clue" to roll the frosty Tombala ball</div>
+          <div style="font-size:1.18rem; font-weight:800; color:#fff; margin-top:4px;" id="bingo-clue-text">Complete each sentence using a preposition from your 4×4 card.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="draw" onclick="drawBingoClue()">🎱 Draw Next Clue</button>
+          <button class="btn btn-ice" id="bingo-skip-btn" onclick="revealBingoClue()" disabled>👁️ Show Answer</button>
+        </div>
+      </div>
+
+      <div class="bingo-boards-grid" id="bingo-boards"></div>
+    </section>
+
+    <!-- ================= GAME 3 (FLAGSHIP): MONOPOLY WINTER METROPOLIS ================= -->
+    <section id="screen-monopoly" class="screen">
+      <div class="game-header">
+        <h2>Winter Metropolis</h2>
+        <div class="game-header-actions">
+          <span class="stat-pill">☕ Hot Cocoa Pot: $<span id="mono-pot">200</span></span>
+          <button class="btn btn-gold" onclick="declareMonopolyTycoon()">👑 Declare Tycoon</button>
+          <button class="btn btn-ice" onclick="initMonopoly()">🔄 New Board</button>
+
+        </div>
+      </div>
+
+      <div class="mono-layout">
+        <div class="mono-board" id="mono-board">
+          <div class="mono-center">
+            <div style="font-size:0.78rem; font-weight:800; letter-spacing:0.1em; color:var(--frost-cyan); text-transform:uppercase;">❄️ Winter Metropolis 2027 ❄️</div>
+            <div id="mono-turn-banner" style="font-size:1.14rem; font-weight:800; color:#fff;">Frost Wolves</div>
+            <div class="dice-row">
+              <div class="die" id="die-1">🎲</div>
+              <div class="die" id="die-2">🎲</div>
+            </div>
+            <button class="btn btn-gold" id="mono-roll-btn" onclick="rollMonopolyDice()" style="font-size:1.04rem; padding:11px 22px;">🎲 Roll Dice</button>
+            <div id="mono-log" style="font-size:0.85rem; color:var(--muted); max-width:340px; min-height:36px;">Roll the dice to explore Istanbul, Uludağ, Cappadocia &amp; Global Winter Capitals!</div>
+          </div>
+        </div>
+
+        <aside class="glass-panel mono-sidebar" id="mono-sidebar"></aside>
+      </div>
+    </section>
+
+    <!-- ================= GAME 4: SNOWFALL JEOPARDY 2027 ================= -->
+    <section id="screen-jeopardy" class="screen">
+      <div class="game-header">
+        <h2>Snowfall Jeopardy</h2>
+        <div class="game-header-actions">
+          <button class="btn btn-ice" id="jeo-pen-btn" title="When on, wrong answers and timeouts cost the wager." onclick="toggleJeoPenalty()">⚖️ Wrong Penalty: OFF</button>
+          <button class="btn btn-ice" onclick="initJeopardy()">🔄 Reset Board</button>
+
+        </div>
+      </div>
+      <div class="jeopardy-board" id="jeopardy-board"></div>
+    </section>
+
+    <!-- ================= GAME 5: BLIZZARD WHEEL BLITZ ================= -->
+    <section id="screen-wheel" class="screen">
+      <div class="game-header">
+        <h2>Blizzard Wheel Blitz</h2>
+        <div class="game-header-actions">
+          <span class="timer-badge" id="wheel-timer" style="display:none;">⏱️ 25s</span>
+
+        </div>
+      </div>
+      <div class="wheel-layout">
+        <div class="glass-panel wheel-stage">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheel-canvas" width="680" height="680"></canvas>
+          </div>
+          <button class="btn btn-gold" id="spin-btn" onclick="spinWheel()" style="width:100%; font-size:1.02rem;">Spin the wheel</button>
+          <div id="wheel-status" style="color:var(--gold-light); font-weight:700; text-align:center;">Ready to spin</div>
+        </div>
+        <div class="glass-panel wheel-card" id="wheel-card">
+          <div style="margin:auto; text-align:center; color:var(--muted); max-width:420px;">
+            <div class="wheelhero">Spin &amp; score</div>
+            Answer a question to collect your points. Double means spin again for twice the stakes. A gift or a steal scores immediately. A snowstorm costs you a turn.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAME 6: FROSTY MEMORY SPARK ================= -->
+    <section id="screen-memory" class="screen">
+      <div class="game-header">
+        <h2>Frosty Memory</h2>
+        <div class="game-header-actions">
+          <button class="btn btn-gold" id="mem-deck-a" onclick="setMemoryDeck('A')">Deck A: Adjective + Prep</button>
+          <button class="btn btn-ice" id="mem-deck-b" onclick="setMemoryDeck('B')">Deck B: Fixed Phrases</button>
+          <button class="btn btn-ice" id="mem-size-btn" onclick="toggleMemorySize()">📐 Size: 16 Cards</button>
+          <button class="btn btn-ice" onclick="initMemory()">🔄 Restart</button>
+
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <span class="stat-pill">❄️ Matches: <span id="mem-matches">0</span> / <span id="mem-total">8</span></span>
+        <span class="stat-pill">🔥 Streak: <span id="mem-streak">0</span></span>
+        <span class="stat-pill">🔄 Moves: <span id="mem-moves">0</span></span>
+      </div>
+      <p class="memory-instructions">Flip two cards. Match the phrase with its missing preposition.</p>
+      <div class="memory-grid" id="memory-grid"></div>
+    </section>
+
+    <!-- ================= GAME 7: SNOWFLAKE SENTENCE FORGE ================= -->
+    <section id="screen-forge" class="screen">
+      <div class="game-header">
+        <h2>Preposition Forge</h2>
+        <div class="game-header-actions">
+          <button class="btn btn-ice" onclick="initForge()">🔄 Restart</button>
+
+        </div>
+      </div>
+      <div class="glass-panel forge-panel">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span class="stat-pill">Round <span id="forge-round">1</span> / <span id="forge-total">24</span></span>
+          <span class="stat-pill" id="forge-cat">Prepositions</span>
+          <span class="stat-pill">✅ Completed: <span id="forge-done">0</span> / <span id="forge-done-total">24</span></span>
+        </div>
+        <div style="background:rgba(7,19,38,0.75); border-left:4px solid var(--frost-cyan); padding:13px 16px; border-radius:10px; color:var(--gold-light); font-weight:700;" id="forge-clue">Loading...</div>
+        <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Gaps 1 and 2 (click a tile to return it)</div>
+        <div class="tile-zone" id="forge-rail"></div>
+        <div style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Preposition bank (2 extra tiles)</div>
+        <div class="tile-zone bank-zone" id="forge-bank"></div>
+        <div class="explain-box" id="forge-explain"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-gold" onclick="checkForge()">✅ Check Answers</button>
+          <button class="btn btn-ice" onclick="hintForge()">💡 Reveal Next Gap</button>
+          <button class="btn btn-ice" onclick="clearForge()">🧹 Clear</button>
+          <button class="btn btn-ice" onclick="shuffleForgeBank()">🔀 Shuffle</button>
+          <button class="btn btn-emerald" id="forge-next-btn" style="display:none; margin-left:auto;" onclick="nextForgeRound()">Next Round →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Universal Modal -->
+<div class="modal-backdrop" id="app-modal">
+  <div class="modal-box" id="app-modal-box" role="dialog" aria-modal="true" tabindex="-1"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="games.js"></script>
+</body>
+</html>
